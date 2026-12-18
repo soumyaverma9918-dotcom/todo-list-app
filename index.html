@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tasks — Simple To-Do List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div>
+        <h1>Tasks</h1>
+        <p class="subtitle">Simple to-do list saved locally in your browser.</p>
+      </div>
+      <span class="counter" id="task-counter" aria-live="polite">0 remaining</span>
+    </header>
+
+    <form class="todo-form" id="todo-form" autocomplete="off">
+      <label class="sr-only" for="todo-input">Add a new task</label>
+      <input
+        type="text"
+        id="todo-input"
+        placeholder="What needs to be done?"
+        maxlength="200"
+      />
+      <button type="submit" class="btn-primary">Add</button>
+    </form>
+    <p class="error-msg" id="error-msg" role="alert" aria-live="assertive"></p>
+
+    <div class="toolbar">
+      <div class="filters" role="tablist" aria-label="Filter tasks">
+        <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button type="button" class="filter-btn" data-filter="active" role="tab" aria-selected="false">Active</button>
+        <button type="button" class="filter-btn" data-filter="completed" role="tab" aria-selected="false">Completed</button>
+      </div>
+      <button type="button" class="btn-text" id="clear-completed">Clear completed</button>
+    </div>
+
+    <ul class="todo-list" id="todo-list" aria-label="To-do items"></ul>
+
+    <div class="empty-state" id="empty-state" hidden>
+      <p id="empty-text">No tasks yet. Add one above to get started.</p>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
