@@ -19,18 +19,45 @@
         <h1>Tasks</h1>
         <p class="subtitle">Simple to-do list saved locally in your browser.</p>
       </div>
-      <span class="counter" id="task-counter" aria-live="polite">0 remaining</span>
+      <div class="header-actions">
+        <span class="counter" id="task-counter" aria-live="polite">0 remaining</span>
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Toggle dark mode"
+          title="Toggle dark mode"
+        >
+          <span id="theme-icon" aria-hidden="true">Dark</span>
+        </button>
+      </div>
     </header>
 
     <form class="todo-form" id="todo-form" autocomplete="off">
-      <label class="sr-only" for="todo-input">Add a new task</label>
-      <input
-        type="text"
-        id="todo-input"
-        placeholder="What needs to be done?"
-        maxlength="200"
-      />
-      <button type="submit" class="btn-primary">Add</button>
+      <div class="form-row">
+        <label class="sr-only" for="todo-input">Add a new task</label>
+        <input
+          type="text"
+          id="todo-input"
+          placeholder="What needs to be done?"
+          maxlength="200"
+        />
+        <button type="submit" class="btn-primary">Add</button>
+      </div>
+      <div class="form-meta">
+        <label class="meta-field">
+          <span>Priority</span>
+          <select id="priority-input" aria-label="Task priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </label>
+        <label class="meta-field">
+          <span>Due date</span>
+          <input type="date" id="due-input" aria-label="Task due date" />
+        </label>
+      </div>
     </form>
     <p class="error-msg" id="error-msg" role="alert" aria-live="assertive"></p>
 
